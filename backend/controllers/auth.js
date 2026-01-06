@@ -183,6 +183,7 @@ exports.login = async (req, res) => {
         let user = await User.findOne({ email }).populate('additionalDetails');
 
         if (!user) {
+            console.log("LOGIN ERROR: User not found for email:", email);
             return res.status(401).json({
                 success: false,
                 message: 'You are not registered with us'
@@ -223,6 +224,7 @@ exports.login = async (req, res) => {
         }
         // password not match
         else {
+            console.log("LOGIN ERROR: Password mismatch for user:", email);
             return res.status(401).json({
                 success: false,
                 message: 'Password not matched'

@@ -22,6 +22,8 @@ const mailSender = async (email, title, body) => {
     }
     catch (error) {
         console.log('Error while sending mail (mailSender) - ', email);
+        console.log("Possible causes: Invalid Credentials, 2FA enabled (use App Password), or blocked by provider.");
+        console.error(error);
     }
 }
 

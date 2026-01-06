@@ -1,38 +1,40 @@
-import React, { useEffect, useState } from 'react'
-import { Link } from "react-router-dom"
+import React, { useEffect, useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { Link } from "react-router-dom";
 
-import HighlightText from '../components/core/HomePage/HighlightText'
-import CTAButton from "../components/core/HomePage/Button"
-import CodeBlocks from "../components/core/HomePage/CodeBlocks"
-import TimelineSection from '../components/core/HomePage/TimelineSection'
-import LearningLanguageSection from '../components/core/HomePage/LearningLanguageSection'
-import InstructorSection from '../components/core/HomePage/InstructorSection'
-import Footer from '../components/common/Footer'
-import ExploreMore from '../components/core/HomePage/ExploreMore'
-import ReviewSlider from '../components/common/ReviewSlider'
-import Course_Slider from '../components/core/Catalog/Course_Slider'
+import Footer from '../components/common/Footer';
+import ReviewSlider from '../components/common/ReviewSlider';
+import Course_Slider from '../components/core/Catalog/Course_Slider';
+import CTAButton from "../components/core/HomePage/Button";
+import CodeBlocks from "../components/core/HomePage/CodeBlocks";
+import ExploreMore from '../components/core/HomePage/ExploreMore';
+import HighlightText from '../components/core/HomePage/HighlightText';
+import InstructorSection from '../components/core/HomePage/InstructorSection';
+import LearningLanguageSection from '../components/core/HomePage/LearningLanguageSection';
+import TimelineSection from '../components/core/HomePage/TimelineSection';
 
-import { getCatalogPageData } from '../services/operations/pageAndComponentData'
+import { apiConnector } from '../services/apiConnector';
+import { getCatalogPageData } from '../services/operations/pageAndComponentData';
+;
 
-import { MdOutlineRateReview } from 'react-icons/md'
-import { FaArrowRight } from "react-icons/fa"
+import { FaArrowRight } from "react-icons/fa";
+import { MdOutlineRateReview } from 'react-icons/md';
 
-import { motion } from 'framer-motion'
+import { motion } from 'framer-motion';
 import { fadeIn, } from './../components/common/motionFrameVarients';
 
 // background random images
-import backgroundImg1 from '../assets/Images/random bg img/coding bg1.jpg'
-import backgroundImg2 from '../assets/Images/random bg img/coding bg2.jpg'
-import backgroundImg3 from '../assets/Images/random bg img/coding bg3.jpg'
-import backgroundImg4 from '../assets/Images/random bg img/coding bg4.jpg'
-import backgroundImg5 from '../assets/Images/random bg img/coding bg5.jpg'
-import backgroundImg6 from '../assets/Images/random bg img/coding bg6.jpeg'
-import backgroundImg7 from '../assets/Images/random bg img/coding bg7.jpg'
-import backgroundImg8 from '../assets/Images/random bg img/coding bg8.jpeg'
-import backgroundImg9 from '../assets/Images/random bg img/coding bg9.jpg'
-import backgroundImg10 from '../assets/Images/random bg img/coding bg10.jpg'
-import backgroundImg111 from '../assets/Images/random bg img/coding bg11.jpg'
+import backgroundImg1 from '../assets/Images/random bg img/coding bg1.jpg';
+import backgroundImg10 from '../assets/Images/random bg img/coding bg10.jpg';
+import backgroundImg111 from '../assets/Images/random bg img/coding bg11.jpg';
+import backgroundImg2 from '../assets/Images/random bg img/coding bg2.jpg';
+import backgroundImg3 from '../assets/Images/random bg img/coding bg3.jpg';
+import backgroundImg4 from '../assets/Images/random bg img/coding bg4.jpg';
+import backgroundImg5 from '../assets/Images/random bg img/coding bg5.jpg';
+import backgroundImg6 from '../assets/Images/random bg img/coding bg6.jpeg';
+import backgroundImg7 from '../assets/Images/random bg img/coding bg7.jpg';
+import backgroundImg8 from '../assets/Images/random bg img/coding bg8.jpeg';
+import backgroundImg9 from '../assets/Images/random bg img/coding bg9.jpg';
 
 
 const randomImges = [
@@ -67,15 +69,33 @@ const Home = () => {
 
     // get courses data
     const [CatalogPageData, setCatalogPageData] = useState(null);
-    const categoryID = "6506c9dff191d7ffdb4a3fe2" // hard coded
+    const [categoryID, setCategoryID] = useState(null)
     const dispatch = useDispatch();
+
+    // Fetch all categories first to get a valid ID
+    useEffect(() => {
+        const fetchCategories = async () => {
+             try {
+                // We'll use the public API to get all categories
+                const response = await apiConnector("GET", import.meta.env.VITE_APP_BASE_URL ? `${import.meta.env.VITE_APP_BASE_URL}/course/showAllCategories` : "http://localhost:4000/api/v1/course/showAllCategories")
+                const categories = response?.data?.data
+                if (categories && categories.length > 0) {
+                    setCategoryID(categories[0]._id)
+                }
+             } catch (error) {
+                 console.log("Could not fetch categories", error)
+             }
+        }
+        fetchCategories()
+    }, [])
+
 
     useEffect(() => {
         const fetchCatalogPageData = async () => {
-
+            if(!categoryID) return;
             const result = await getCatalogPageData(categoryID, dispatch);
+            console.log("DEBUG: Fetched CatalogPageData:", result);
             setCatalogPageData(result);
-            // console.log("page data ==== ",CatalogPageData);
         }
         if (categoryID) {
             fetchCatalogPageData();

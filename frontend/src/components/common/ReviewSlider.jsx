@@ -1,21 +1,21 @@
-import React, { useEffect, useState } from "react"
-import ReactStars from "react-rating-stars-component"
+import { useEffect, useState } from "react";
+import ReactStars from "react-rating-stars-component";
 import Img from './Img';
 
 // Import Swiper React components
-import { Swiper, SwiperSlide } from "swiper/react"
+import { Swiper, SwiperSlide } from "swiper/react";
 // import SwiperCore, { Autoplay, FreeMode, Pagination } from 'swiper/core';
 // Import Swiper styles
-import "swiper/css"
-import "swiper/css/free-mode"
-import "swiper/css/pagination"
+import "swiper/css";
+import "swiper/css/free-mode";
+import "swiper/css/pagination";
 
 // Icons
-import { FaStar } from "react-icons/fa"
+import { FaStar } from "react-icons/fa";
 
 // Get apiFunction and the endpoint
 import { apiConnector } from "../../services/apiConnector";
-import { ratingsEndpoints } from "../../services/apis"
+import { ratingsEndpoints } from "../../services/apis";
 
 
 
@@ -62,7 +62,7 @@ function ReviewSlider() {
             },
           }}
           spaceBetween={25}
-          loop={true}
+          loop={reviews.length > 4 ? true : false}
           freeMode={true}
           autoplay={{
             delay: 2500,
